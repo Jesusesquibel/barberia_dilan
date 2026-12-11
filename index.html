@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barber Dilan | Cortes de cabello y arreglo de barba</title>
+  <meta name="description" content="Descubre Barber Dilan: cortes de cabello con precisión, fades y arreglo de barba en un ambiente clásico. Agenda tu cita." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#232325] text-white antialiased selection:bg-[#C6A259] selection:text-[#18181A]">
+
+  <!-- SVG Filters & Gradients -->
+  <svg width="0" height="0" class="svg-definitions" aria-hidden="true">
+    <defs>
+      <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E7CE8A" />
+        <stop offset="35%" stop-color="#C6A259" />
+        <stop offset="65%" stop-color="#9A7634" />
+        <stop offset="100%" stop-color="#DFC47B" />
+      </linearGradient>
+      <linearGradient id="redGrunge" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#D3342C" />
+        <stop offset="100%" stop-color="#8F1D18" />
+      </linearGradient>
+      <filter id="distressed" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise" />
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 8 0 -4" in="noise" result="specks" />
+        <feComposite in="SourceGraphic" in2="specks" operator="out" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#1B1B1D]/90 backdrop-blur-md border-b border-[#C6A259]/25">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <span class="font-display text-2xl tracking-wider text-[#C6322B]">BARBER</span>
+        <span class="font-display text-2xl tracking-wider text-[#D4B46A]">DILAN</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex items-center gap-8 font-oswald text-sm tracking-[0.18em] uppercase text-gray-200">
+        <li><a href="#inicio" class="hover:text-[#D4B46A] transition-colors">INICIO</a></li>
+        <li><a href="#servicios" class="hover:text-[#D4B46A] transition-colors">SERVICIOS</a></li>
+        <li><a href="#galeria" class="hover:text-[#D4B46A] transition-colors">GALERÍA</a></li>
+        <li><a href="#contacto" class="hover:text-[#D4B46A] transition-colors">CONTACTO</a></li>
+        <li><a href="/admin.html" target="_blank" rel="noopener" class="hover:text-[#D4B46A] transition-colors">ADMIN</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="#citas" class="hidden sm:inline-flex items-center px-4 py-1.5 rounded text-xs font-oswald font-bold tracking-widest uppercase btn-gold-metal">
+          Agendar Cita
+        </a>
+        <button id="mobileMenuBtn" class="md:hidden p-2 text-[#D4B46A] hover:bg-white/5 rounded" aria-label="Abrir menú">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#1A1A1C] border-b border-[#C6A259]/30 px-6 py-4 space-y-3 font-oswald tracking-widest uppercase text-sm">
+      <a href="#inicio" class="block py-1.5 text-gray-200 hover:text-[#D4B46A]">INICIO</a>
+      <a href="#servicios" class="block py-1.5 text-gray-200 hover:text-[#D4B46A]">SERVICIOS</a>
+      <a href="#galeria" class="block py-1.5 text-gray-200 hover:text-[#D4B46A]">GALERÍA</a>
+      <a href="#contacto" class="block py-1.5 text-gray-200 hover:text-[#D4B46A]">CONTACTO</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="inicio" class="relative min-h-screen pt-24 pb-16 flex flex-col items-center justify-center overflow-hidden bg-charcoal-textured">
+    <!-- Diagonal Brushed Gold Stripes -->
+    <div class="stripe-bg" aria-hidden="true">
+      <div class="gold-stripe stripe-1"></div>
+      <div class="gold-stripe stripe-2"></div>
+      <div class="gold-stripe stripe-3"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 w-full flex flex-col items-center text-center">
+
+      <!-- Top Vintage Filigree Ornament -->
+      <svg class="w-72 sm:w-96 h-10 mb-2 drop-shadow" viewBox="0 0 420 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="10" y1="24" x2="145" y2="24" stroke="url(#goldMetal)" stroke-width="1.5"/>
+        <line x1="275" y1="24" x2="410" y2="24" stroke="url(#goldMetal)" stroke-width="1.5"/>
+        <path d="M145 24 C160 10, 180 10, 192 22 C198 28, 206 24, 210 12 C214 24, 222 28, 228 22 C240 10, 260 10, 275 24" stroke="url(#goldMetal)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M168 24 C175 34, 190 34, 198 26 M252 24 C245 34, 230 34, 222 26" stroke="url(#goldMetal)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="210" cy="7" r="2.5" fill="#E7CE8A"/>
+        <circle cx="145" cy="24" r="2.5" fill="#C6A259"/>
+        <circle cx="275" cy="24" r="2.5" fill="#C6A259"/>
+      </svg>
+
+      <!-- Main Brand Lockup with Flanking 3D Barber Poles -->
+      <div class="flex items-center justify-center gap-3 sm:gap-8 md:gap-12 my-2">
+
+        <!-- Left Barber Pole -->
+        <div class="barber-pole-wrap shrink-0" aria-hidden="true">
+          <svg class="w-16 h-44 sm:w-24 sm:h-64 md:w-28 md:h-72" viewBox="0 0 110 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="94" height="260" rx="47" fill="#141416" stroke="url(#goldMetal)" stroke-width="5"/>
+            <rect x="14" y="16" width="82" height="248" rx="41" stroke="#3B2E16" stroke-width="2"/>
+            <path d="M25 58 C25 32, 85 32, 85 58 Z" fill="url(#goldMetal)"/>
+            <path d="M32 54 C32 37, 78 37, 78 54 Z" fill="#1F1F22"/>
+            <path d="M48 48 L62 48 L55 36 Z" fill="#FFFFFF"/>
+            <rect x="20" y="58" width="70" height="12" rx="3" fill="#2A2A2D" stroke="url(#goldMetal)" stroke-width="2"/>
+            <line x1="22" y1="64" x2="88" y2="64" stroke="#E7CE8A" stroke-width="1.5"/>
+            <clipPath id="poleClipLeft">
+              <rect x="24" y="70" width="62" height="140"/>
+            </clipPath>
+            <g clip-path="url(#poleClipLeft)">
+              <rect x="24" y="70" width="62" height="140" fill="#F5F5F5"/>
+              <g class="pole-stripes-anim">
+                <polygon points="10,70 100,30 100,55 10,95" fill="#B91C1C"/>
+                <polygon points="10,115 100,75 100,100 10,140" fill="#1E3A8A"/>
+                <polygon points="10,160 100,120 100,145 10,185" fill="#B91C1C"/>
+                <polygon points="10,205 100,165 100,190 10,230" fill="#1E3A8A"/>
+                <polygon points="10,250 100,210 100,235 10,275" fill="#B91C1C"/>
+              </g>
+              <rect x="24" y="70" width="16" height="140" fill="black" fill-opacity="0.35"/>
+              <rect x="70" y="70" width="16" height="140" fill="black" fill-opacity="0.35"/>
+              <rect x="38" y="70" width="8" height="140" fill="white" fill-opacity="0.3"/>
+            </g>
+            <rect x="24" y="70" width="62" height="140" stroke="url(#goldMetal)" stroke-width="2.5"/>
+            <rect x="20" y="210" width="70" height="12" rx="3" fill="#2A2A2D" stroke="url(#goldMetal)" stroke-width="2"/>
+            <line x1="22" y1="216" x2="88" y2="216" stroke="#E7CE8A" stroke-width="1.5"/>
+            <path d="M25 222 C25 248, 85 248, 85 222 Z" fill="url(#goldMetal)"/>
+            <path d="M32 226 C32 243, 78 243, 78 226 Z" fill="#1F1F22"/>
+            <path d="M48 232 L62 232 L55 244 Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+
+        <!-- Center Distressed Logo -->
+        <div class="flex flex-col items-center select-none">
+          <svg class="hero-brand-logo w-56 sm:w-80 md:w-96 h-auto overflow-visible" viewBox="0 0 420 235" xmlns="http://www.w3.org/2000/svg">
+            <text x="210" y="88" text-anchor="middle" font-family="'Anton', 'Impact', sans-serif" font-size="92" letter-spacing="4" fill="#111113" opacity="0.65" transform="translate(3,4)">BARBER</text>
+            <text x="210" y="88" text-anchor="middle" font-family="'Anton', 'Impact', sans-serif" font-size="92" letter-spacing="4" fill="url(#redGrunge)" filter="url(#distressed)">BARBER</text>
+
+            <text x="210" y="212" text-anchor="middle" font-family="'Anton', 'Impact', sans-serif" font-size="132" letter-spacing="5" fill="#111113" opacity="0.75" transform="translate(4,5)">DILAN</text>
+            <text x="210" y="212" text-anchor="middle" font-family="'Anton', 'Impact', sans-serif" font-size="132" letter-spacing="5" fill="url(#goldMetal)" filter="url(#distressed)">DILAN</text>
+          </svg>
+        </div>
+
+        <!-- Right Barber Pole -->
+        <div class="barber-pole-wrap shrink-0" aria-hidden="true">
+          <svg class="w-16 h-44 sm:w-24 sm:h-64 md:w-28 md:h-72" viewBox="0 0 110 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="10" width="94" height="260" rx="47" fill="#141416" stroke="url(#goldMetal)" stroke-width="5"/>
+            <rect x="14" y="16" width="82" height="248" rx="41" stroke="#3B2E16" stroke-width="2"/>
+            <path d="M25 58 C25 32, 85 32, 85 58 Z" fill="url(#goldMetal)"/>
+            <path d="M32 54 C32 37, 78 37, 78 54 Z" fill="#1F1F22"/>
+            <path d="M48 48 L62 48 L55 36 Z" fill="#FFFFFF"/>
+            <rect x="20" y="58" width="70" height="12" rx="3" fill="#2A2A2D" stroke="url(#goldMetal)" stroke-width="2"/>
+            <line x1="22" y1="64" x2="88" y2="64" stroke="#E7CE8A" stroke-width="1.5"/>
+            <clipPath id="poleClipRight">
+              <rect x="24" y="70" width="62" height="140"/>
+            </clipPath>
+            <g clip-path="url(#poleClipRight)">
+              <rect x="24" y="70" width="62" height="140" fill="#F5F5F5"/>
+              <g class="pole-stripes-anim">
+                <polygon points="10,70 100,30 100,55 10,95" fill="#B91C1C"/>
+                <polygon points="10,115 100,75 100,100 10,140" fill="#1E3A8A"/>
+                <polygon points="10,160 100,120 100,145 10,185" fill="#B91C1C"/>
+                <polygon points="10,205 100,165 100,190 10,230" fill="#1E3A8A"/>
+                <polygon points="10,250 100,210 100,235 10,275" fill="#B91C1C"/>
+              </g>
+              <rect x="24" y="70" width="16" height="140" fill="black" fill-opacity="0.35"/>
+              <rect x="70" y="70" width="16" height="140" fill="black" fill-opacity="0.35"/>
+              <rect x="38" y="70" width="8" height="140" fill="white" fill-opacity="0.3"/>
+            </g>
+            <rect x="24" y="70" width="62" height="140" stroke="url(#goldMetal)" stroke-width="2.5"/>
+            <rect x="20" y="210" width="70" height="12" rx="3" fill="#2A2A2D" stroke="url(#goldMetal)" stroke-width="2"/>
+            <line x1="22" y1="216" x2="88" y2="216" stroke="#E7CE8A" stroke-width="1.5"/>
+            <path d="M25 222 C25 248, 85 248, 85 222 Z" fill="url(#goldMetal)"/>
+            <path d="M32 226 C32 243, 78 243, 78 226 Z" fill="#1F1F22"/>
+            <path d="M48 232 L62 232 L55 244 Z" fill="#FFFFFF"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom Vintage Filigree Ornament -->
+      <svg class="w-72 sm:w-96 h-10 mt-1 mb-6 drop-shadow" viewBox="0 0 420 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="10" y1="20" x2="145" y2="20" stroke="url(#goldMetal)" stroke-width="1.5"/>
+        <line x1="275" y1="20" x2="410" y2="20" stroke="url(#goldMetal)" stroke-width="1.5"/>
+        <path d="M145 20 C160 34, 180 34, 192 22 C198 16, 206 20, 210 32 C214 20, 222 16, 228 22 C240 34, 260 34, 275 20" stroke="url(#goldMetal)" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M168 20 C175 10, 190 10, 198 18 M252 20 C245 10, 230 10, 222 18" stroke="url(#goldMetal)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="210" cy="37" r="2.5" fill="#E7CE8A"/>
+        <circle cx="145" cy="20" r="2.5" fill="#C6A259"/>
+        <circle cx="275" cy="20" r="2.5" fill="#C6A259"/>
+      </svg>
+
+      <!-- Main headline and appointment call to action -->
+      <h1 class="font-display text-4xl sm:text-6xl tracking-wider text-white uppercase drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)] mb-3">
+        AGENDA TU CITA
+      </h1>
+
+      <!-- Action Buttons Row -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+        <a href="#citas" class="btn-gold-metal px-7 py-3 rounded-md font-oswald font-bold text-lg sm:text-xl tracking-wider uppercase shadow-xl">
+          RESERVAR CITA AQUÍ
+        </a>
+
+        <a href="https://wa.me/523337010458?text=Hola%20Barber%20Dilan%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita." target="_blank" rel="noopener" class="group flex items-center gap-3 px-4 py-2 rounded-lg bg-black/35 hover:bg-black/55 border border-white/10 hover:border-[#25D366]/60 transition-all">
+          <span class="w-10 h-10 rounded-full bg-[#25D366] flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+          </span>
+          <span class="font-display text-2xl sm:text-3xl tracking-wider text-white">33 3701 0458</span>
+        </a>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <span class="hero-eyebrow"><span></span> BARBERÍA · GUADALAJARA</span>
+          <h1>Cortes con carácter.<br><span>Estilo con precisión.</span></h1>
+          <p>Un buen corte se nota. Encuentra tu estilo con cortes clásicos, fades y cuidado de barba, en un espacio pensado para que disfrutes cada visita.</p>
+          <div class="hero-actions">
+            <a href="#citas" class="hero-primary">Reserva tu cita <span aria-hidden="true">→</span></a>
+            <a href="https://wa.me/523337010458?text=Hola%20Barber%20Dilan%2C%20me%20gustar%C3%ADa%20agendar%20una%20cita." target="_blank" rel="noopener" class="hero-secondary">WhatsApp <span>33 3701 0458</span></a>
+          </div>
+          <div class="hero-details">
+            <span>Atención personalizada</span>
+            <span>Citas de lunes a sábado</span>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Barber Dilan, cortes y cuidado personal">
+          <div class="hero-card-mark">BD</div>
+          <div class="hero-card-content">
+            <span>BARBER DILAN STUDIO</span>
+            <strong>Tu estilo,<br>bien definido.</strong>
+            <div class="hero-card-divider"></div>
+            <div class="hero-card-services">
+              <span>01 <b>Corte</b></span>
+              <span>02 <b>Barba</b></span>
+              <span>03 <b>Afeitado</b></span>
+            </div>
+          </div>
+          <span class="hero-card-caption">TRADICIÓN · TÉCNICA · ESTILO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUESTROS SERVICIOS SECTION -->
+  <section id="servicios" class="py-20 px-4 sm:px-6 bg-[#232325] border-t border-[#C6A259]/25 relative">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="font-display text-4xl sm:text-5xl tracking-wider text-[#D4B46A] uppercase">
+          NUESTROS SERVICIOS
+        </h2>
+        <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-[#C6A259] to-transparent mx-auto mt-3"></div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <!-- Card 1: Corte de Cabello -->
+        <div class="service-card-outer p-1.5 rounded-lg">
+          <div class="service-card-inner rounded-md p-6 flex flex-col items-center text-center h-full">
+            <div class="w-full aspect-square max-w-[230px] mb-5 rounded border border-[#C6A259]/40 bg-[#1B1B1D] overflow-hidden flex items-center justify-center p-3">
+              <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="200" fill="#222225"/>
+                <path d="M55 185 C60 155, 72 145, 75 128 C65 120, 62 102, 64 85 C62 72, 68 52, 88 45 C112 37, 138 45, 145 65 C150 78, 146 95, 144 106 L151 118 C152 122, 148 125, 143 126 L142 138 C142 146, 136 150, 125 150 L118 150 L122 185 Z" fill="#323236" stroke="#D4B46A" stroke-width="2"/>
+                <path d="M64 85 C64 56, 86 36, 118 35 C138 35, 152 44, 152 56 C152 65, 136 68, 116 66 C98 64, 84 72, 82 90 L76 112 L68 108 Z" fill="#141416" stroke="#E7CE8A" stroke-width="1.8"/>
+                <path d="M72 60 C92 48, 122 46, 146 52 M78 50 C98 40, 124 40, 144 45" stroke="#C6A259" stroke-width="1.2"/>
+                <path d="M78 96 C74 96, 72 104, 75 112 C78 118, 83 116, 84 110" stroke="#D4B46A" stroke-width="1.8"/>
+                <path d="M78 122 C88 134, 112 142, 140 139" stroke="#C6A259" stroke-width="1.5" stroke-dasharray="3 2"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl tracking-wider text-white uppercase">CORTE DE CABELLO</h3>
+            <p class="text-xs text-gray-400 mt-1.5 mb-3">Fade, clásico a tijera, perfilado de ceja y styling.</p>
+            <p class="font-oswald text-xl font-semibold text-[#D4B46A] mb-5">$180.00 MXN</p>
+            <button onclick="selectService('Corte de Cabello ($180)')" class="mt-auto btn-gold-metal px-7 py-2 rounded font-oswald font-bold text-sm tracking-widest uppercase">
+              Elegir
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Arreglo de Barba -->
+        <div class="service-card-outer p-1.5 rounded-lg">
+          <div class="service-card-inner rounded-md p-6 flex flex-col items-center text-center h-full">
+            <div class="w-full aspect-square max-w-[230px] mb-5 rounded border border-[#C6A259]/40 bg-[#1B1B1D] overflow-hidden flex items-center justify-center p-3">
+              <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="200" fill="#222225"/>
+                <path d="M55 75 C55 40, 145 40, 145 75 L145 112 C145 152, 122 178, 100 178 C78 178, 55 152, 55 112 Z" fill="#323236" stroke="#D4B46A" stroke-width="2"/>
+                <path d="M72 74 Q82 69 92 74 M108 74 Q118 69 128 74" stroke="#E7CE8A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M100 76 L96 102 L104 102" stroke="#D4B46A" stroke-width="1.6"/>
+                <path d="M55 96 C62 110, 76 114, 88 110 C94 106, 106 106, 112 110 C124 114, 138 110, 145 96 L145 122 C142 158, 120 180, 100 180 C80 180, 58 158, 55 122 Z" fill="#141416" stroke="#E7CE8A" stroke-width="1.8"/>
+                <path d="M76 114 C88 108, 112 108, 124 114 C116 122, 84 122, 76 114 Z" fill="#222225" stroke="#C6A259" stroke-width="1.4"/>
+                <path d="M72 132 L72 162 M86 136 L86 172 M100 138 L100 176 M114 136 L114 172 M128 132 L128 162" stroke="#C6A259" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl tracking-wider text-white uppercase">ARREGLO DE BARBA</h3>
+            <p class="text-xs text-gray-400 mt-1.5 mb-3">Delineado de precisión, rebaje, bálsamo e hidratación.</p>
+            <p class="font-oswald text-xl font-semibold text-[#D4B46A] mb-5">$130.00 MXN</p>
+            <button onclick="selectService('Arreglo de Barba ($130)')" class="mt-auto btn-gold-metal px-7 py-2 rounded font-oswald font-bold text-sm tracking-widest uppercase">
+              Elegir
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Afeitado Tradicional -->
+        <div class="service-card-outer p-1.5 rounded-lg">
+          <div class="service-card-inner rounded-md p-6 flex flex-col items-center text-center h-full">
+            <div class="w-full aspect-square max-w-[230px] mb-5 rounded border border-[#C6A259]/40 bg-[#1B1B1D] overflow-hidden flex items-center justify-center p-3">
+              <svg viewBox="0 0 200 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="200" height="200" fill="#222225"/>
+                <path d="M70 40 C115 40, 145 68, 145 110 C145 148, 122 172, 92 175 L70 175 Z" fill="#323236" stroke="#D4B46A" stroke-width="2"/>
+                <path d="M85 115 C108 115, 134 122, 138 136 C140 152, 120 168, 92 168 Z" fill="#E5E5E5" fill-opacity="0.18" stroke="#E7CE8A" stroke-width="1.3" stroke-dasharray="4 3"/>
+                <path d="M40 72 L122 126 L116 135 L34 81 Z" fill="#D4B46A" stroke="#141416" stroke-width="1.5"/>
+                <path d="M118 124 L158 148 L150 158 L112 133 Z" fill="#E5E7EB" stroke="#141416" stroke-width="1.5"/>
+                <circle cx="117" cy="129" r="2.5" fill="#141416"/>
+                <path d="M52 108 C64 96, 86 98, 96 112" stroke="#D4B46A" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl tracking-wider text-white uppercase">AFEITADO TRADICIONAL</h3>
+            <p class="text-xs text-gray-400 mt-1.5 mb-3">Ritual de toalla caliente, navaja libre y loción calmante.</p>
+            <p class="font-oswald text-xl font-semibold text-[#D4B46A] mb-5">$150.00 MXN</p>
+            <button onclick="selectService('Afeitado Tradicional ($150)')" class="mt-auto btn-gold-metal px-7 py-2 rounded font-oswald font-bold text-sm tracking-widest uppercase">
+              Elegir
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Combo Banner -->
+      <div class="mt-10 service-card-outer p-1 rounded-lg">
+        <div class="service-card-inner rounded-md px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-center sm:text-left">
+            <span class="text-xs font-oswald tracking-[0.2em] uppercase text-[#C6322B] font-bold">PAQUETE COMPLETO</span>
+            <h4 class="font-display text-2xl sm:text-3xl tracking-wider text-white uppercase">CORTE DE CABELLO + RITUAL DE BARBA</h4>
+            <p class="text-sm text-gray-300">Incluye corte personalizado, perfilado de barba con toalla caliente y bebida de cortesía.</p>
+          </div>
+          <div class="flex items-center gap-5 shrink-0">
+            <span class="font-oswald text-2xl font-bold text-[#E7CE8A]">$280.00 MXN</span>
+            <button onclick="selectService('Combo Corte + Ritual de Barba ($280)')" class="btn-gold-metal px-6 py-2.5 rounded font-oswald font-bold text-sm tracking-widest uppercase">
+              Elegir Combo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA DE TRABAJOS -->
+  <section id="galeria" class="py-20 px-4 sm:px-6 bg-[#1C1C1E] border-t border-[#C6A259]/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="font-oswald text-xs tracking-[0.25em] uppercase text-[#C6322B] font-bold">PORTAFOLIO</span>
+          <h2 class="font-display text-4xl sm:text-5xl tracking-wider text-[#D4B46A] uppercase mt-1">GALERÍA DE ESTILOS</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button data-gallery-category="all" onclick="filterGallery('all', this)" class="gallery-filter-btn active px-4 py-1.5 rounded text-xs font-oswald tracking-widest uppercase border border-[#C6A259] bg-[#C6A259] text-[#18181A] font-bold">Todos</button>
+          <button data-gallery-category="fade" onclick="filterGallery('fade', this)" class="gallery-filter-btn px-4 py-1.5 rounded text-xs font-oswald tracking-widest uppercase border border-[#C6A259]/40 text-gray-300 hover:border-[#C6A259]">Fade & Degradados</button>
+          <button data-gallery-category="barba" onclick="filterGallery('barba', this)" class="gallery-filter-btn px-4 py-1.5 rounded text-xs font-oswald tracking-widest uppercase border border-[#C6A259]/40 text-gray-300 hover:border-[#C6A259]">Barba & Navaja</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="galleryGrid">
+        <!-- Item 1 -->
+        <div class="gallery-item group relative rounded-lg overflow-hidden border border-[#C6A259]/40 bg-[#252528] cursor-pointer" data-category="fade" onclick="openLightbox('Mid Skin Fade + Textura', 'Degradado limpio a navaja con volumen texturizado superior.')">
+          <div class="aspect-[4/3] bg-gradient-to-br from-[#2B2B2F] to-[#171719] flex flex-col items-center justify-center p-6 relative">
+            <div class="w-20 h-20 rounded-full border-2 border-[#C6A259]/60 flex items-center justify-center mb-3 text-[#D4B46A]">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/></svg>
+            </div>
+            <span class="font-display text-xl tracking-wider text-white uppercase">MID SKIN FADE</span>
+            <span class="text-xs text-[#D4B46A] font-oswald tracking-widest uppercase mt-1">Degradado & Textura</span>
+          </div>
+          <div class="p-4 bg-[#18181A] border-t border-[#C6A259]/25 flex items-center justify-between">
+            <span class="text-xs text-gray-300">Ver detalle</span>
+            <span class="text-[#D4B46A] text-xs font-oswald uppercase tracking-wider group-hover:translate-x-1 transition-transform">Ampliar →</span>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item group relative rounded-lg overflow-hidden border border-[#C6A259]/40 bg-[#252528] cursor-pointer" data-category="barba" onclick="openLightbox('Perfilado Real & Toalla Caliente', 'Definición geométrica de barba con navaja libre y aceites esenciales.')">
+          <div class="aspect-[4/3] bg-gradient-to-br from-[#2B2B2F] to-[#171719] flex flex-col items-center justify-center p-6 relative">
+            <div class="w-20 h-20 rounded-full border-2 border-[#C6A259]/60 flex items-center justify-center mb-3 text-[#D4B46A]">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <span class="font-display text-xl tracking-wider text-white uppercase">RITUAL DE BARBA</span>
+            <span class="text-xs text-[#D4B46A] font-oswald tracking-widest uppercase mt-1">Navaja & Vapor</span>
+          </div>
+          <div class="p-4 bg-[#18181A] border-t border-[#C6A259]/25 flex items-center justify-between">
+            <span class="text-xs text-gray-300">Ver detalle</span>
+            <span class="text-[#D4B46A] text-xs font-oswald uppercase tracking-wider group-hover:translate-x-1 transition-transform">Ampliar →</span>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item group relative rounded-lg overflow-hidden border border-[#C6A259]/40 bg-[#252528] cursor-pointer" data-category="fade" onclick="openLightbox('Crop Francés + Taper Fade', 'Acabado moderno de bajo mantenimiento con contornos marcados.')">
+          <div class="aspect-[4/3] bg-gradient-to-br from-[#2B2B2F] to-[#171719] flex flex-col items-center justify-center p-6 relative">
+            <div class="w-20 h-20 rounded-full border-2 border-[#C6A259]/60 flex items-center justify-center mb-3 text-[#D4B46A]">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <span class="font-display text-xl tracking-wider text-white uppercase">TAPER FADE CLÁSICO</span>
+            <span class="text-xs text-[#D4B46A] font-oswald tracking-widest uppercase mt-1">Contorno Preciso</span>
+          </div>
+          <div class="p-4 bg-[#18181A] border-t border-[#C6A259]/25 flex items-center justify-between">
+            <span class="text-xs text-gray-300">Ver detalle</span>
+            <span class="text-[#D4B46A] text-xs font-oswald uppercase tracking-wider group-hover:translate-x-1 transition-transform">Ampliar →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AGENDA TU CITA INTERACTIVA -->
+  <section id="citas" class="py-20 px-4 sm:px-6 bg-[#232325] border-t border-[#C6A259]/25">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="font-oswald text-xs tracking-[0.25em] uppercase text-[#C6322B] font-bold">RESERVA EN LÍNEA</span>
+        <h2 class="font-display text-4xl sm:text-5xl tracking-wider text-white uppercase mt-1">AGENDA TU CITA</h2>
+        <p class="text-sm text-gray-300 mt-2">Selecciona tu servicio, fecha y horario. Los espacios reservados se bloquean automáticamente.</p>
+      </div>
+
+      <div class="service-card-outer p-1.5 rounded-xl shadow-2xl">
+        <div class="service-card-inner rounded-lg p-6 sm:p-10">
+          <form id="bookingForm" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block font-oswald text-xs tracking-widest uppercase text-[#D4B46A] mb-2">Tu Nombre *</label>
+                <input type="text" id="clientName" required placeholder="Ej. Carlos Mendoza" class="w-full px-4 py-3 rounded bg-[#18181A] border border-[#C6A259]/40 text-white focus:outline-none focus:border-[#E7CE8A]">
+              </div>
+              <div>
+                <label class="block font-oswald text-xs tracking-widest uppercase text-[#D4B46A] mb-2">Teléfono / WhatsApp *</label>
+                <input type="tel" id="clientPhone" required placeholder="33 0000 0000" class="w-full px-4 py-3 rounded bg-[#18181A] border border-[#C6A259]/40 text-white focus:outline-none focus:border-[#E7CE8A]">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block font-oswald text-xs tracking-widest uppercase text-[#D4B46A] mb-2">Servicio *</label>
+                <select id="serviceSelect" required class="w-full px-4 py-3 rounded bg-[#18181A] border border-[#C6A259]/40 text-white focus:outline-none focus:border-[#E7CE8A]">
+                  <option value="Corte de Cabello ($180)">Corte de Cabello — $180.00</option>
+                  <option value="Arreglo de Barba ($130)">Arreglo de Barba — $130.00</option>
+                  <option value="Afeitado Tradicional ($150)">Afeitado Tradicional — $150.00</option>
+                  <option value="Combo Corte + Ritual de Barba ($280)">Combo Corte + Ritual de Barba — $280.00</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-oswald text-xs tracking-widest uppercase text-[#D4B46A] mb-2">Notas o Preferencias (Opcional)</label>
+                <input type="text" id="clientNotes" placeholder="Ej. Desvanecido medio, barba perfilada" class="w-full px-4 py-3 rounded bg-[#18181A] border border-[#C6A259]/40 text-white focus:outline-none focus:border-[#E7CE8A]">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block font-oswald text-xs tracking-widest uppercase text-[#D4B46A] mb-2">Fecha *</label>
+                <input type="date" id="dateSelect" required class="w-full px-4 py-3 rounded bg-[#18181A] border border-[#C6A259]/40 text-white focus:outline-none focus:border-[#E7CE8A]">
+              </div>
+              <div>
+                <label class="block font-oswald text-xs tracking-widest uppercase text-[#D4B46A] mb-2">Horario Disponible *</label>
+                <select id="timeSelect" required class="w-full px-4 py-3 rounded bg-[#18181A] border border-[#C6A259]/40 text-white focus:outline-none focus:border-[#E7CE8A]">
+                  <option value="">Selecciona un horario</option>
+                  <option value="10:00 AM">10:00 AM</option>
+                  <option value="10:30 AM">10:30 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="11:30 AM">11:30 AM</option>
+                  <option value="12:00 PM">12:00 PM</option>
+                  <option value="12:30 PM">12:30 PM</option>
+                  <option value="01:00 PM">01:00 PM</option>
+                  <option value="01:30 PM">01:30 PM</option>
+                  <option value="02:00 PM">02:00 PM</option>
+                  <option value="02:30 PM">02:30 PM</option>
+                  <option value="03:00 PM">03:00 PM</option>
+                  <option value="03:30 PM">03:30 PM</option>
+                  <option value="04:00 PM">04:00 PM</option>
+                  <option value="04:30 PM">04:30 PM</option>
+                  <option value="05:00 PM">05:00 PM</option>
+                  <option value="05:30 PM">05:30 PM</option>
+                  <option value="06:00 PM">06:00 PM</option>
+                  <option value="06:30 PM">06:30 PM</option>
+                  <option value="07:00 PM">07:00 PM</option>
+                  <option value="07:30 PM">07:30 PM</option>
+                </select>
+                <p id="availabilityMessage" class="mt-2 text-xs text-gray-300" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- Summary Box -->
+            <div class="p-4 rounded bg-[#151517] border border-[#C6A259]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs text-gray-300">
+                <span class="text-[#D4B46A] font-oswald uppercase tracking-wider block">Resumen de tu reserva:</span>
+                <span id="summaryText">Corte de Cabello ($180) • Hoy a las 10:00 AM</span>
+              </div>
+              <span class="text-xs text-[#25D366] font-semibold">Confirmación vía WhatsApp 33 3701 0458</span>
+            </div>
+
+            <button type="submit" class="w-full btn-gold-metal py-4 rounded-md font-oswald font-bold text-lg tracking-widest uppercase shadow-lg">
+              GUARDAR Y CONTINUAR POR WHATSAPP
+            </button>
+            <p id="bookingStatus" class="text-sm text-center text-gray-300" role="status" aria-live="polite"></p>
+          </form>
+
+          <!-- Confirmation Feedback -->
+          <div id="bookingConfirmation" class="hidden mt-6 p-5 rounded-lg bg-[#25D366]/15 border border-[#25D366] text-center">
+            <p class="font-display text-2xl tracking-wider text-white uppercase">¡RESERVACIÓN GUARDADA!</p>
+            <p class="text-sm text-gray-200 mt-1" id="confirmationDetails"></p>
+            <a id="directWaLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-4 px-6 py-2.5 rounded bg-[#25D366] text-[#111] font-oswald font-bold uppercase tracking-wider text-sm">
+              Abrir WhatsApp Ahora
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO & HORARIOS FOOTER -->
+  <footer id="contacto" class="bg-[#18181A] border-t border-[#C6A259]/30 pt-14 pb-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-center">
+
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20de%20la%20Mancha%20793-int%201%2C%20Lomas%20de%20Zapopan%2C%2045130%20Zapopan%2C%20Jal."
+         target="_blank" rel="noopener"
+         aria-label="Abrir ubicación de Barber Dilan Studio en Google Maps"
+         class="group rounded-xl overflow-hidden border border-[#C6A259]/45 bg-[#222225] h-48 relative block shadow-lg transition-shadow hover:shadow-[#C6A259]/20">
+        <iframe
+          src="https://maps.google.com/maps?q=Av.%20de%20la%20Mancha%20793-int%201%2C%20Lomas%20de%20Zapopan%2C%2045130%20Zapopan%2C%20Jal.&amp;z=15&amp;output=embed"
+          title="Mapa de Barber Dilan Studio"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="absolute inset-0 w-full h-full border-0 pointer-events-none transition-transform duration-500 group-hover:scale-105">
+        </iframe>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 shrink-0 rounded-full bg-[#C6322B] flex items-center justify-center shadow-lg">
+              <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+            </span>
+            <div class="text-left">
+              <span class="block font-oswald text-sm tracking-widest uppercase text-white">BARBER DILAN STUDIO</span>
+              <span class="block text-xs text-gray-200 mt-0.5">Ver ubicación en Google Maps</span>
+            </div>
+          </div>
+          <span class="w-9 h-9 shrink-0 rounded-full border border-white/40 bg-black/30 flex items-center justify-center text-white transition-colors group-hover:bg-[#C6A259] group-hover:text-[#18181A]" aria-hidden="true">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M8 7h9v9"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- Horarios -->
+      <div class="flex flex-col items-center md:items-start text-center md:text-left">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-9 h-9 rounded-full bg-[#D4B46A] text-[#18181A] flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          <h3 class="font-display text-2xl tracking-wider text-white uppercase">HORARIO DE ATENCIÓN</h3>
+        </div>
+        <p class="text-sm text-gray-200 font-medium">Lunes a Sábado: 10:00 AM - 8:00 PM</p>
+        <p class="text-xs text-gray-400 mt-1">Domingos: Previa cita confirmada</p>
+      </div>
+
+      <!-- Direct Contact -->
+      <div class="flex flex-col items-center md:items-end text-center md:text-right">
+        <span class="font-oswald text-xs tracking-widest uppercase text-[#D4B46A]">CITAS DIRECTAS</span>
+        <a href="https://wa.me/523337010458" target="_blank" rel="noopener" class="font-display text-3xl tracking-wider text-white hover:text-[#25D366] transition-colors mt-1">
+          33 3701 0458
+        </a>
+        <p class="text-xs text-gray-400 mt-2">© 2026 BARBER DILAN. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="service-card-outer p-1 rounded-lg max-w-3xl w-full" onclick="event.stopPropagation()">
+      <div class="service-card-inner rounded-md p-6 text-center">
+        <h3 id="lbTitle" class="font-display text-3xl tracking-wider text-[#D4B46A] uppercase"></h3>
+        <img id="lbImage" class="hidden max-h-[65vh] w-full rounded-md object-contain mb-4" alt="">
+        <p id="lbDesc" class="text-sm text-gray-300 mt-3 mb-6"></p>
+        <div class="flex justify-center gap-3">
+          <a href="#citas" onclick="closeLightbox()" class="btn-gold-metal px-5 py-2 rounded font-oswald font-bold text-xs tracking-widest uppercase">Agendar este estilo</a>
+          <button onclick="closeLightbox()" class="px-5 py-2 rounded border border-gray-600 text-xs font-oswald uppercase tracking-widest text-gray-300 hover:text-white">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
